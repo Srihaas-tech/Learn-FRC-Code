@@ -11,6 +11,8 @@ import com.ctre.phoenix6.controls.Follower;
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.signals.InvertedValue; // Added to define the inversion type
 import com.ctre.phoenix6.signals.MotorAlignmentValue;
+
+import edu.wpi.first.wpilibj.Joystick;
 import edu.wpi.first.wpilibj.TimedRobot;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
@@ -19,6 +21,7 @@ import edu.wpi.first.wpilibj2.command.CommandScheduler;
 public class Robot extends TimedRobot {
   private Command m_autonomousCommand;
   private final RobotContainer m_robotContainer;
+  private Joystick controller = new Joystick(0);
 
   TalonFX mymotor = new TalonFX(1);
   TalonFX primarymotor = new TalonFX(2);
@@ -26,6 +29,9 @@ public class Robot extends TimedRobot {
   TalonFX followermotor2 = new TalonFX(4);
   TalonFX leftmotor = new TalonFX(5);
   TalonFX rightmotor = new TalonFX(6);
+
+  private int robotIncrementor = 0;
+  private int teleopIncrementor = 0;
 
   public Robot() {
     m_robotContainer = new RobotContainer();
@@ -59,6 +65,9 @@ public class Robot extends TimedRobot {
   @Override
   public void robotPeriodic() {
     CommandScheduler.getInstance().run();
+
+    // SmartDashboard.putNumber("Robot Incrementor", robotIncrementor++);
+    // SmartDashboard.putNumber("Teleop Incrementor", teleopIncrementor++);
   }
 
   @Override
@@ -93,14 +102,21 @@ public class Robot extends TimedRobot {
 
   @Override
   public void teleopPeriodic() {
+    if (controller.getRawButton(1)==true) {
+      primarymotor.set(0.5);
+    } else {
+      primarymotor.set(0);
+    }
     mymotor.set(0.5);
-    primarymotor.set(0.5);
+    // primarymotor.set(0.5);
     leftmotor.set(0.5);
     rightmotor.set(-0.5);
   }
 
   @Override
-  public void teleopExit() {}
+  public void teleopExit() {
+
+  }
 
   @Override
   public void testInit() {
