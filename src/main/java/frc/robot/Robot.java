@@ -12,6 +12,7 @@ import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.signals.InvertedValue; // Added to define the inversion type
 import com.ctre.phoenix6.signals.MotorAlignmentValue;
 import edu.wpi.first.wpilibj.TimedRobot;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
 
@@ -50,6 +51,8 @@ public class Robot extends TimedRobot {
     // Dynamic ID linking is safer than hardcoding the raw integer 2
     followermotor.setControl(new Follower(2, MotorAlignmentValue.Aligned));
     followermotor2.setControl(new Follower(2, MotorAlignmentValue.Aligned));
+
+    SmartDashboard.putData("Command Scheduler", CommandScheduler.getInstance());
 
   }
 
